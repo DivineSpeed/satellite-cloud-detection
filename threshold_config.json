@@ -4,5 +4,5 @@
   "threshold_p95": 0.00445269700139761,
   "threshold_calibrated": 0.0015338691882789135,
   "active_policy": "calibre",
-  "active_threshold": 0.0015338691882789135
+  "active_threshold": 0.00445269700139761
 }

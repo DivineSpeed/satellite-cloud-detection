@@ -1,4 +1,7 @@
 import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '2'  # Suppress TensorFlow INFO and WARNING logs
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0' # Suppress oneDNN warnings
+
 import json
 import base64
 import io
@@ -7,6 +10,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from PIL import Image
 import tensorflow as tf
+tf.get_logger().setLevel('ERROR') # Suppress Python-level TensorFlow warnings
 from tensorflow.keras import layers
 from tensorflow.keras.models import Model
 import cv2
@@ -20,7 +24,7 @@ def get_activation_layer(name):
     if name == "relu":
         return layers.ReLU()
     if name == "leaky_relu":
-        return layers.LeakyReLU(alpha=0.1)
+        return layers.LeakyReLU(negative_slope=0.1)
     if name == "elu":
         return layers.ELU()
     raise ValueError(f"Unsupported activation: {name}")
@@ -154,8 +158,8 @@ try:
 
     model = ConvAutoencoder(
         latent_dim=256,
-        num_filters=[32, 64, 128],
-        activation="relu",
+        num_filters=[32, 64],
+        activation="leaky_relu",
         dropout_rate=0.2,
         input_shape=(128, 128, 3),
     )
