@@ -1,0 +1,116 @@
+.gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xl);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.gauge-ring-wrapper {
+  position: relative;
+  width: 170px;
+  height: 170px;
+}
+
+.gauge-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.gauge-fill {
+  transition: stroke-dasharray 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gauge-threshold-dot {
+  filter: drop-shadow(0 0 6px var(--warning));
+}
+
+.gauge-threshold-ring {
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+
+.gauge-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gauge-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.gauge-container.anomaly .gauge-value {
+  color: var(--danger);
+  text-shadow: 0 0 20px rgba(248, 113, 113, 0.3);
+}
+
+.gauge-container.normal .gauge-value {
+  color: var(--success);
+  text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+}
+
+.gauge-label-small {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ─── Details ─────────────────────────── */
+.gauge-details {
+  width: 100%;
+  max-width: 230px;
+}
+
+.gauge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+}
+
+.gauge-detail-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.gauge-detail-value {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+
+.gauge-detail-value.danger {
+  color: var(--danger);
+}
+
+.gauge-detail-value.success {
+  color: var(--success);
+}
+
+.gauge-threshold-val {
+  color: var(--warning);
+}
+
+.gauge-policy-val {
+  color: var(--text-accent);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+}
+
+.gauge-divider {
+  height: 1px;
+  background: var(--bg-glass-border);
+  margin: 2px 0;
+}

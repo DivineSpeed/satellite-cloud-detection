@@ -1,0 +1,38 @@
+# ===== Keras Model (too large) =====
+*.keras
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+env/
+
+# ===== Node / Frontend =====
+node_modules/
+web_app/frontend/dist/
+
+# ===== Jupyter Notebooks =====
+.ipynb_checkpoints/
+
+# ===== OS Files =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
