@@ -1,16 +1,16 @@
 import './PolicySelector.css';
 
-// Hardcoded policy metadata — avoids encoding issues in the JSON config
+// Hardcoded policy metadata — matches the two thresholds from the notebook
 const POLICY_META = {
-  calibre: {
-    label: 'Calibré (Précis)',
-    description: 'Seuil optimisé par calibration — moins de faux positifs',
-    thresholdKey: 'threshold_calibre',
-  },
   p95: {
-    label: 'P95 (Sensible)',
-    description: 'Percentile 95 — détecte plus d\'anomalies subtiles',
+    label: 'P95',
+    description: 'Détecte moins d\'anomalies subtiles',
     thresholdKey: 'threshold_p95',
+  },
+  optimal: {
+    label: 'Optimal',
+    description: 'Détecte plus d\'anomalies subtiles',
+    thresholdKey: 'threshold_optimal',
   },
 };
 

@@ -50,7 +50,7 @@ export async function predictImage(file, policy) {
 
 /**
  * Sets the active threshold policy on the backend.
- * @param {string} policy - The policy key ('calibre' or 'p95').
+ * @param {string} policy - The policy key ('p95' or 'optimal').
  * @returns {Promise<Object>} Updated config.
  */
 export async function setPolicy(policy) {
