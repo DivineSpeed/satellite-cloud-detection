@@ -31,7 +31,7 @@ export default function ScoreGauge({ score, threshold, isAnomaly, policyLabel })
           <circle
             cx="60" cy="60" r="54"
             fill="none"
-            stroke="rgba(255,255,255,0.05)"
+            stroke="rgba(15, 23, 42, 0.12)"
             strokeWidth="7"
             strokeDasharray={`${arcLength} ${circumference}`}
             strokeDashoffset={0}
