@@ -1,0 +1,7 @@
+flask
+flask-cors
+keras>=3.10
+numpy
+opencv-python-headless
+pillow
+tensorflow>=2.17
